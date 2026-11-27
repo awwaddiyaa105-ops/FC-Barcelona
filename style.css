@@ -1,0 +1,581 @@
+:root {
+  color-scheme: only light;
+  --blue: #004D98;     /* FC Barcelona Blue */
+  --red: #A50044;      /* FC Barcelona Red */
+  --yellow: #EDBB00;   /* FC Barcelona Yellow */
+  --cream: #F3F0E8;
+  --ink: #0E0E12;
+  --w: #fff;
+  --mut: #5F6272;
+}
+
+* { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+html, body {
+  margin: 0;
+  background: #0E0E12;
+  color: var(--w);
+  font: 400 18px/1.6 "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+body { overflow-x: clip; }
+a, button { color: inherit; }
+
+/* White Top Scroll Progress Line */
+#scroll-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #ffffff;
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 100000;
+  pointer-events: none;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.75);
+}
+
+/* Custom Moov Cursor (#cur) */
+@media (hover: hover) {
+  html, body, a, button, .phase-card, .pc { cursor: none !important; }
+}
+#cur {
+  position: fixed;
+  left: -100px;
+  top: -100px;
+  z-index: 99999;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+  display: grid;
+  place-items: center;
+}
+#cur i {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-block: 10px solid transparent;
+  border-left: 18px solid var(--yellow);
+  transform: translate(-20%, -20%);
+  transition: transform .2s ease;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.75));
+}
+#cur b {
+  position: absolute;
+  white-space: nowrap;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);
+  font: 700 13px "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0;
+  transform: scale(.4);
+  transition: transform .2s ease, opacity .2s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+#cur.lab i { transform: scale(0); }
+#cur.lab b { opacity: 1; transform: scale(1); }
+#cur.big i { transform: translate(-20%, -20%) scale(2.1); }
+@media (hover: none) {
+  #cur { display: none; }
+}
+
+/* Full-Screen Blurred Stadium Background */
+.bg-stadium {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(160deg, rgba(165, 0, 68, 0.65) 0%, rgba(14, 14, 18, 0.75) 55%, rgba(0, 77, 152, 0.70) 100%),
+    url("stadium.jpg") center / cover no-repeat;
+  filter: blur(12px);
+  transform: scale(1.08);
+  pointer-events: none;
+}
+
+#root {
+  position: relative;
+  z-index: 2;
+}
+
+/* Border Cat Mascots (Left, Right, Bottom) */
+.mascots-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  overflow: hidden;
+}
+.cat-mascot {
+  position: fixed;
+  height: auto;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.45));
+}
+
+/* cat3: Peeking from right border (flush right) */
+.cat-right {
+  right: -72px;
+  top: 26%;
+  width: 245px;
+}
+
+/* cat4: Peeking from left border (flush left) */
+.cat-left {
+  left: -34px;
+  top: 34%;
+  width: 230px;
+}
+
+/* cat5: Standing stationary on the bottom border */
+.cat-bottom {
+  bottom: -24px;
+  left: 53%;
+  width: 200px;
+}
+
+.h2 {
+  margin: 0;
+  font: 700 clamp(52px, 7.5vw, 124px)/.92 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -.035em;
+}
+.h2 em { font-style: normal; color: var(--yellow); }
+
+/* Frosted Glass Pill Navbar */
+header {
+  position: fixed;
+  top: 18px;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  padding: 0 28px;
+  pointer-events: none;
+}
+
+.nav-pill {
+  position: relative;
+  pointer-events: auto;
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(165, 0, 68, 0.32);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+/* Cats Hanging Directly Off the Pill Bar */
+.pill-cat {
+  position: absolute;
+  pointer-events: none;
+  height: auto;
+  z-index: 65;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.45));
+}
+
+/* cat1: Rope starts at the bottom edge of the pill bar in the middle */
+.pill-cat-mid {
+  top: 100%;
+  left: 50%;
+  width: 185px;
+  transform-origin: top center;
+  animation: catSwingMid 4.2s ease-in-out infinite;
+}
+
+/* cat2: Swings from its paws holding the right side of the pill bar */
+.pill-cat-right {
+  top: calc(100% - 34px);
+  right: 28px;
+  width: 175px;
+  transform-origin: 50% 34px;
+  animation: catSwingRight 4.2s ease-in-out infinite reverse;
+}
+
+@keyframes catSwingMid {
+  0%, 100% { transform: translateX(-50%) rotate(-6deg); }
+  50% { transform: translateX(-50%) rotate(6deg); }
+}
+
+@keyframes catSwingRight {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(14, 14, 18, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  flex-shrink: 0;
+}
+
+.brand-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.brand strong {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  font: 500 14px "Inter", sans-serif;
+}
+
+header nav a {
+  text-decoration: none;
+  position: relative;
+  color: rgba(255, 255, 255, 0.88);
+  transition: color .25s;
+}
+
+header nav a:hover {
+  color: #fff;
+}
+
+header nav a:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 1.5px;
+  width: 0;
+  background: var(--yellow);
+  transition: width .3s;
+}
+
+header nav a:hover:after {
+  width: 100%;
+}
+
+.hcall {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: background .25s, transform .25s, color .25s;
+}
+
+.hcall:hover {
+  background: var(--yellow);
+  color: var(--ink);
+  border-color: var(--yellow);
+  transform: translateY(-1px);
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3vh;
+  padding: 150px 40px 6vh;
+}
+
+/* Display Title Block ("BARCELONA" with Yellow in the Middle + Badge Below) */
+.hero-feature {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  max-width: 960px;
+  margin: auto 0;
+  animation: rise .7s cubic-bezier(.16,1,.3,1);
+}
+
+.hero-kicker {
+  display: block;
+  margin-bottom: 10px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.display-title {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(60px, 11vw, 152px);
+  font-weight: 700;
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  text-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+}
+
+.display-title .c-red { color: #FF2A6D; }
+.display-title .c-yellow { color: var(--yellow); }
+.display-title .c-blue { color: #2B8CFF; }
+
+.hero-sub {
+  margin: 18px auto 0;
+  max-width: 580px;
+  font-family: "Inter", sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Center Crest Below the Name */
+.hero .big {
+  position: relative;
+  z-index: 3;
+  width: min(170px, 30vw);
+  margin: 24px auto 0;
+  text-align: center;
+  animation: floatCrest 5s ease-in-out infinite;
+}
+.hero .big img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 24px 50px rgba(0, 0, 0, 0.55));
+}
+
+@keyframes floatCrest {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Small Floating Tilted Cards */
+.hero .nears {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.hero .near {
+  position: absolute;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(14, 14, 18, 0.45);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+.hero .near img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.hero .n2 { left: 7vw; top: 18vh; transform: rotate(-9deg); width: 105px; padding: 10px; }
+.hero .n3 { left: 25vw; top: 15vh; transform: rotate(5deg); width: 135px; }
+
+/* Bottom Split Row */
+.hero .line {
+  position: relative;
+  z-index: 4;
+  align-self: stretch;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 40px;
+}
+.hero .line h2 {
+  margin: 0;
+  max-width: 720px;
+  font: 700 clamp(30px, 3.6vw, 56px)/.98 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -.03em;
+  animation: rise .7s cubic-bezier(.16,1,.3,1);
+}
+.hero .line h2 em { font-style: normal; color: var(--yellow); }
+.hero .side {
+  max-width: 360px;
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  animation: rise .85s cubic-bezier(.16,1,.3,1);
+}
+.hero .side p { margin: 0; font-size: 16px; opacity: .95; }
+
+.btn {
+  display: inline-block;
+  padding: 16px 28px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);
+  font: 700 15px "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3);
+  transition: transform .25s;
+}
+.btn:hover { transform: translateY(-3px); }
+
+@keyframes rise { 0% { transform: translateY(40%); opacity: 0; } }
+@keyframes blip { 50% { box-shadow: 0 0 0 8px rgba(237, 187, 0, 0); } }
+
+/* Deal Pill Badge */
+.deal {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 16px 5px 5px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: 600 14px "Inter", sans-serif;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+}
+.deal b {
+  font: 700 14px/1 "Space Grotesk", sans-serif;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+}
+
+/* Section 1: Trophy Phases & Achievements */
+.clips {
+  position: relative;
+  z-index: 3;
+  background: #0E0E12;
+  padding: 14vh 0 12vh;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.clips-head { padding: 0 40px; margin-bottom: 5vh; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font: 600 15px "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--yellow);
+}
+.eyebrow.dark { color: var(--red); }
+.eyebrow i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 4px rgba(237, 187, 0, 0.25);
+  animation: blip 1.6s ease-in-out infinite;
+}
+.eyebrow.dark i {
+  background: var(--red);
+  box-shadow: 0 0 0 4px rgba(165, 0, 68, 0.2);
+}
+
+/* Trophy Phases Cards (Up to Down) */
+.timeline { display: grid; gap: 20px; padding: 0 40px; }
+.phase-card {
+  background: #16182a;
+  border: 1px solid #2b2e45;
+  border-left: 5px solid var(--yellow);
+  border-radius: 24px;
+  padding: 30px 34px;
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), border-color .3s;
+}
+.phase-card:hover { transform: translateY(-8px) rotate(-0.5deg); border-color: var(--yellow); }
+.phase-card span {
+  font: 700 16px/1.2 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--yellow);
+}
+.phase-card h3 {
+  margin: 10px 0 8px;
+  font: 700 28px/1.15 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  color: #fff;
+}
+.phase-card p { margin: 0; font-size: 17px; color: #d5d7e2; }
+
+/* Section 2: Players & Dribbles Cards */
+.prices {
+  position: relative;
+  z-index: 3;
+  background: var(--cream);
+  color: var(--ink);
+  padding: 14vh 40px;
+}
+.prices-head { margin-bottom: 6vh; }
+.prices .h2 em { color: var(--red); }
+.pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.pc {
+  position: relative;
+  padding: 36px 28px 30px;
+  border-radius: 24px;
+  background: #fff;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+  box-shadow: 0 18px 40px rgba(14, 14, 18, 0.08);
+  transition: transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.pc:hover { transform: translateY(-10px) rotate(-1deg); }
+.pc .tag {
+  position: absolute;
+  top: -13px;
+  left: 24px;
+  padding: 6px

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>FC Barcelona · Més Que Un Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top Scroll Progress Line -->
+  <div id="scroll-line" aria-hidden="true"></div>
+
+  <!-- Custom Moov Cursor -->
+  <div id="cur" aria-hidden="true"><i></i><b>VIEW</b></div>
+
+  <!-- Full-Screen Blurred Stadium Background -->
+  <div class="bg-stadium" aria-hidden="true"></div>
+
+  <!-- Border Mascots (Left, Right, Bottom) -->
+  <div class="mascots-layer" aria-hidden="true">
+    <img src="cat3.png" alt="" class="cat-mascot cat-right">
+    <img src="cat4.png" alt="" class="cat-mascot cat-left">
+    <img src="cat5.png" alt="" class="cat-mascot cat-bottom">
+  </div>
+
+  <div id="root">
+    <header>
+      <div class="nav-pill">
+        <a href="#top" class="brand">
+          <span class="brand-icon"><img src="badge.png" alt="FC Barcelona"></span>
+          <strong>FC BARCELONA</strong>
+        </a>
+
+        <div class="nav-right">
+          <nav>
+            <a href="#trophies">Trophies</a>
+            <a href="#legends">Legends</a>
+            <a href="#dribbles">Dribbles & Goals ↗</a>
+          </nav>
+          <a href="#trophies" class="hcall">Explore Club</a>
+        </div>
+
+        <!-- Cats Hanging Directly Off the Pill Bar -->
+        <img src="cat1.png" alt="" class="pill-cat pill-cat-mid">
+        <img src="cat2.png" alt="" class="pill-cat pill-cat-right">
+      </div>
+    </header>
+
+    <div class="sk-site">
+      <main>
+        <!-- Hero Section -->
+        <section class="hero" id="top">
+          <!-- Small Floating Tilted Cards -->
+          <div class="nears" aria-hidden="true">
+            <div class="near n2"><img src="badge.png" alt="FC Barcelona Crest"></div>
+            <div class="near n3"><img src="stadium.jpg" alt="Spotify Camp Nou"></div>
+          </div>
+
+          <!-- Display Title Block ("BARCELONA" with Yellow in the Middle + Badge Below) -->
+          <div class="hero-feature">
+            <span class="hero-kicker">WELCOME TO CAMP NOU</span>
+            <h1 class="display-title" aria-label="BARCELONA">
+              <span class="c-red">BAR</span><span class="c-yellow">CEL</span><span class="c-blue">ONA</span>
+            </h1>
+            <p class="hero-sub">Més que un club that moves the world. Historic trophy eras, Camp Nou legends, and unforgettable dribbles and goals in one place.</p>
+
+            <!-- Center Main Crest Below the Name -->
+            <div class="logo big" role="img" aria-label="FC Barcelona">
+              <img src="badge.png" alt="FC Barcelona Crest">
+            </div>
+          </div>
+
+          <!-- Bottom Split Headline & Intro -->
+          <div class="line">
+            <h2>Més que un club <em>that moves the world.</em></h2>
+            <div class="side">
+              <span class="deal"><b dir="ltr">125+</b> Years of Blaugrana History</span>
+              <p>Explore FC Barcelona's historic trophy eras, Camp Nou legends, and the greatest dribbles and goals in football history.</p>
+              <a href="#trophies" class="btn">Explore Trophies & Legends</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 1: Trophy Phases & Achievements -->
+        <section class="clips" id="trophies">
+          <div class="clips-head">
+            <span class="eyebrow"><i></i> CLUB HONORS & ACHIEVEMENTS • 1899 – 2026</span>
+            <h2 class="h2">Trophy <em>Phases.</em></h2>
+          </div>
+
+          <div class="timeline">
+            <div class="phase-card" data-cursor="ERA 01">
+              <span>1991 – 1994 • JOHAN CRUYFF'S DREAM TEAM</span>
+              <h3>First European Cup & 4 Consecutive La Ligas</h3>
+              <p>Ronald Koeman's Wembley free-kick delivered Barça's maiden European Cup in 1992 alongside four straight Spanish league titles.</p>
+            </div>
+
+            <div class="phase-card" data-cursor="ERA 02">
+              <span>2008 – 2012 • PEP GUARDIOLA'S SEXTUPLE</span>
+              <h3>6 Trophies in One Calendar Year</h3>
+              <p>The first club in football history to win all six major competitions in 2009, powered by La Masia icons Messi, Xavi, and Iniesta.</p>
+            </div>
+
+            <div class="phase-card" data-cursor="ERA 03">
+              <span>2014 – 2015 • MSN CONTINENTAL TREBLE</span>
+              <h3>La Liga, Copa del Rey & Champions League</h3>
+              <p>Messi, Suárez, and Neymar scored 122 goals in a single season to capture Barcelona's second historic treble in Berlin.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Best Players, Dribbles & Goals -->
+        <section class="prices" id="legends">
+          <div class="prices-head">
+            <span class="eyebrow dark"><i></i> ICONIC PLAYERS & SKILLS</span>
+            <h2 class="h2" id="dribbles">Camp Nou <em>Legends.</em></h2>
+          </div>
+
+          <div class="pgrid">
+            <div class="pc" data-cursor="GOAT">
+              <span class="tag">672 GOALS</span>
+              <h4>Lionel Messi</h4>
+              <div class="num">#10</div>
+              <ul>
+                <li><strong>Dribble:</strong> Rapid low-center-of-gravity body feints past packed defenses.</li>
+                <li><strong>Goal:</strong> 2007 solo run vs. Getafe from the halfway line, beating six defenders.</li>
+              </ul>
+            </div>
+
+            <div class="pc pop" data-cursor="MAGIC">
+              <span class="tag">BALLON D'OR</span>
+              <h4>Ronaldinho</h4>
+              <div class="num">#10</div>
+              <ul>
+                <li><strong>Dribble:</strong> The Elastico (flip-flap) and no-look passes at full sprint.</li>
+                <li><strong>Goal:</strong> 2005 Bernabéu solo brace earning a standing ovation from rival fans.</li>
+              </ul>
+            </div>
+
+            <div class="pc" data-cursor="ICON">
+              <span class="tag">32 TROPHIES</span>
+              <h4>Andrés Iniesta</h4>
+              <div class="num">#08</div>
+              <ul>
+                <li><strong>Dribble:</strong> <em>La Croqueta</em> close-control escape in tight midfield spaces.</li>
+                <li><strong>Goal:</strong> 2009 stoppage-time volley at Stamford Bridge to reach the UCL Final.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <div class="row">
+        <span>FC BARCELONA ARCHIVE</span>
+        <div>
+          <span>MÉS QUE UN CLUB</span>
+          <span>SPOTIFY CAMP NOU</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scroll Progress Line & Custom Cursor Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const scrollLine = document.getElementById('scroll-line');
+      const updateScrollLine = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+        scrollLine.style.transform = `scaleX(${progress})`;
+      };
+      window.addEventListener('scroll', updateScrollLine, { passive: true });
+      window.addEventListener('resize', updateScrollLine, { passive: true });
+      updateScrollLine();
+
+      const cur = document.getElementById('cur');
+      const curLabel = cur.querySelector('b');
+
+      const moveCursor = (e) => {
+        cur.style.left = e.clientX + 'px';
+        cur.style.top = e.clientY + 'px';
+      };
+
+      window.addEventListener('pointermove', moveCursor, { passive: true });
+      window.addEventListener('mousemove', moveCursor, { passive: true });
+
+      document.querySelectorAll('a, button').forEach((el) => {
+        el.addEventListener('mouseenter', () => cur.classList.add('big'));
+        el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+      });
+
+      document.querySelectorAll('[data-cursor]').forEach((card) => {
+        card.addEventListener('mouseenter', () => {
+          curLabel.textContent = card.getAttribute('data-cursor');
+          cur.classList.add('lab');
+        });
+        card.addEventListener('mouseleave', () => {
+          cur.classList.remove('lab');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
