@@ -7,6 +7,7 @@
   --ink: #0E0E12;
   --w: #fff;
   --mut: #5F6272;
+  --ease-moov: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * { box-sizing: border-box; }
@@ -72,7 +73,7 @@ a, button { color: inherit; }
   border-block: 10px solid transparent;
   border-left: 18px solid var(--yellow);
   transform: translate(-20%, -20%);
-  transition: transform .2s ease;
+  transition: transform .22s var(--ease-moov);
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.75));
 }
 #cur b {
@@ -86,8 +87,8 @@ a, button { color: inherit; }
   text-transform: uppercase;
   letter-spacing: 0.05em;
   opacity: 0;
-  transform: scale(.4);
-  transition: transform .2s ease, opacity .2s ease;
+  transform: scale(.45);
+  transition: transform .24s var(--ease-moov), opacity .2s ease;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 #cur.lab i { transform: scale(0); }
@@ -113,6 +114,37 @@ a, button { color: inherit; }
 #root {
   position: relative;
   z-index: 2;
+}
+
+/* Moov Entrance & Scroll Reveal Animations */
+.moov-in {
+  opacity: 0;
+  transform: translateY(28px);
+  animation: moovRise 0.8s var(--ease-moov) forwards;
+}
+.hero-kicker.moov-in { animation-delay: 0.05s; }
+.display-title.moov-in { animation-delay: 0.14s; }
+.hero-sub.moov-in { animation-delay: 0.24s; }
+.line.moov-in { animation-delay: 0.34s; }
+
+@keyframes moovRise {
+  0% { opacity: 0; transform: translateY(28px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.moov-reveal {
+  opacity: 0;
+  transform: translateY(34px) scale(0.985);
+  transition:
+    opacity 0.75s var(--ease-moov),
+    transform 0.75s var(--ease-moov),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
+  will-change: transform, opacity;
+}
+.moov-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 /* Border Cat Mascots (Left, Right, Bottom) */
@@ -167,6 +199,12 @@ header {
   z-index: 60;
   padding: 0 28px;
   pointer-events: none;
+  animation: moovNavDrop 0.7s var(--ease-moov) both;
+}
+
+@keyframes moovNavDrop {
+  0% { opacity: 0; transform: translateY(-18px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
 .nav-pill {
@@ -233,7 +271,9 @@ header {
   gap: 12px;
   text-decoration: none;
   flex-shrink: 0;
+  transition: transform 0.25s var(--ease-moov);
 }
+.brand:hover { transform: scale(1.02); }
 
 .brand-icon {
   width: 38px;
@@ -279,11 +319,12 @@ header nav a {
   text-decoration: none;
   position: relative;
   color: rgba(255, 255, 255, 0.88);
-  transition: color .25s;
+  transition: color .25s ease, transform .25s var(--ease-moov);
 }
 
 header nav a:hover {
   color: #fff;
+  transform: translateY(-1px);
 }
 
 header nav a:after {
@@ -294,7 +335,7 @@ header nav a:after {
   height: 1.5px;
   width: 0;
   background: var(--yellow);
-  transition: width .3s;
+  transition: width .3s var(--ease-moov);
 }
 
 header nav a:hover:after {
@@ -316,14 +357,14 @@ header nav a:hover:after {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   text-decoration: none;
-  transition: background .25s, transform .25s, color .25s;
+  transition: background .25s ease, transform .25s var(--ease-moov), color .25s ease;
 }
 
 .hcall:hover {
   background: var(--yellow);
   color: var(--ink);
   border-color: var(--yellow);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 /* Hero Section */
@@ -346,7 +387,6 @@ header nav a:hover:after {
   text-align: center;
   max-width: 960px;
   margin: auto 0;
-  animation: rise .7s cubic-bezier(.16,1,.3,1);
 }
 
 .hero-kicker {
@@ -391,7 +431,9 @@ header nav a:hover:after {
   width: min(170px, 34vw);
   margin: 24px auto 0;
   text-align: center;
-  animation: floatCrest 5s ease-in-out infinite;
+  --py: 0px;
+  transform: translateY(var(--py));
+  transition: transform 0.2s var(--ease-moov);
 }
 .hero .big img {
   width: 100%;
@@ -399,11 +441,12 @@ header nav a:hover:after {
   display: block;
   margin: 0 auto;
   filter: drop-shadow(0 24px 50px rgba(0, 0, 0, 0.55));
+  animation: floatCrest 5s ease-in-out infinite;
 }
 
 @keyframes floatCrest {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  50% { transform: translateY(-9px); }
 }
 
 /* Small Floating Tilted Cards */
@@ -419,14 +462,26 @@ header nav a:hover:after {
   overflow: hidden;
   background: rgba(14, 14, 18, 0.45);
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.28);
+  --py: 0px;
 }
 .hero .near img {
   width: 100%;
   height: auto;
   display: block;
 }
-.hero .n2 { left: 7vw; top: 18vh; transform: rotate(-9deg); width: 105px; padding: 10px; }
-.hero .n3 { left: 25vw; top: 15vh; transform: rotate(5deg); width: 135px; }
+.hero .n2 {
+  left: 7vw;
+  top: 18vh;
+  width: 105px;
+  padding: 10px;
+  transform: translateY(var(--py)) rotate(-9deg);
+}
+.hero .n3 {
+  left: 25vw;
+  top: 15vh;
+  width: 135px;
+  transform: translateY(var(--py)) rotate(5deg);
+}
 
 /* Bottom Split Row */
 .hero .line {
@@ -444,7 +499,6 @@ header nav a:hover:after {
   font: 700 clamp(28px, 3.6vw, 56px)/.98 "Space Grotesk", sans-serif;
   text-transform: uppercase;
   letter-spacing: -.03em;
-  animation: rise .7s cubic-bezier(.16,1,.3,1);
 }
 .hero .line h2 em { font-style: normal; color: var(--yellow); }
 .hero .side {
@@ -452,7 +506,6 @@ header nav a:hover:after {
   display: grid;
   gap: 20px;
   justify-items: start;
-  animation: rise .85s cubic-bezier(.16,1,.3,1);
 }
 .hero .side p { margin: 0; font-size: 16px; opacity: .95; }
 
@@ -467,11 +520,13 @@ header nav a:hover:after {
   letter-spacing: 0.03em;
   text-decoration: none;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3);
-  transition: transform .25s;
+  transition: transform .3s var(--ease-moov), box-shadow .3s ease;
 }
-.btn:hover { transform: translateY(-3px); }
+.btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 18px 44px rgba(237, 187, 0, 0.28);
+}
 
-@keyframes rise { 0% { transform: translateY(40%); opacity: 0; } }
 @keyframes blip { 50% { box-shadow: 0 0 0 8px rgba(237, 187, 0, 0); } }
 
 /* Deal Pill Badge */
@@ -485,7 +540,9 @@ header nav a:hover:after {
   color: var(--ink);
   font: 600 14px "Inter", sans-serif;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s var(--ease-moov);
 }
+.deal:hover { transform: translateY(-2px); }
 .deal b {
   font: 700 14px/1 "Space Grotesk", sans-serif;
   padding: 7px 11px;
@@ -535,9 +592,12 @@ header nav a:hover:after {
   border-left: 5px solid var(--yellow);
   border-radius: 24px;
   padding: 30px 34px;
-  transition: transform .45s cubic-bezier(.2,.8,.2,1), border-color .3s;
+  transition: transform .45s var(--ease-moov), border-color .3s ease, opacity .75s var(--ease-moov);
 }
-.phase-card:hover { transform: translateY(-8px) rotate(-0.5deg); border-color: var(--yellow); }
+.phase-card.is-visible:hover {
+  transform: translateY(-8px) rotate(-0.5deg);
+  border-color: var(--yellow);
+}
 .phase-card span {
   font: 700 15px/1.2 "Space Grotesk", sans-serif;
   text-transform: uppercase;
@@ -573,9 +633,12 @@ header nav a:hover:after {
   flex-direction: column;
   min-height: 360px;
   box-shadow: 0 18px 40px rgba(14, 14, 18, 0.08);
-  transition: transform .45s cubic-bezier(.2,.8,.2,1);
+  transition: transform .45s var(--ease-moov), box-shadow .35s ease, opacity .75s var(--ease-moov);
 }
-.pc:hover { transform: translateY(-10px) rotate(-1deg); }
+.pc.is-visible:hover {
+  transform: translateY(-10px) rotate(-1deg);
+  box-shadow: 0 24px 52px rgba(14, 14, 18, 0.14);
+}
 .pc .tag {
   position: absolute;
   top: -13px;
@@ -630,197 +693,7 @@ footer .row {
 }
 footer .row div { display: flex; gap: 26px; flex-wrap: wrap; }
 
-/* =========================================================
-   MOBILE & PHONE RESPONSIVE LAYOUT
-   ========================================================= */
-@media (max-width: 800px) {
-  header {
-    top: calc(10px + env(safe-area-inset-top));
-    padding: 0 12px;
-  }
-  .nav-pill {
-    padding: 8px 12px;
-    gap: 8px;
-  }
-  .brand {
-    gap: 8px;
-  }
-  .brand-icon {
-    width: 30px;
-    height: 30px;
-    padding: 4px;
-  }
-  .brand strong {
-    font-size: 13px;
-    letter-spacing: 0.03em;
-  }
-  .nav-right {
-    gap: 10px;
-  }
-  header nav {
-    display: flex;
-    gap: 11px;
-    font-size: 12px;
-  }
-  .hcall {
-    display: none;
-  }
-
-  /* Pill Cats Scaled for Phone */
-  .pill-cat-mid {
-    width: 92px;
-    left: 48%;
-  }
-  .pill-cat-right {
-    width: 86px;
-    right: 14px;
-    top: calc(100% - 17px);
-    transform-origin: 50% 17px;
-  }
-
-  /* Hero Section on Phone */
-  .hero {
-    padding: 155px 18px 44px;
-    gap: 32px;
-    min-height: auto;
-  }
-  .hero-kicker {
-    font-size: 11px;
-    letter-spacing: 0.16em;
-  }
-  .display-title {
-    font-size: clamp(44px, 12.8vw, 72px);
-  }
-  .hero-sub {
-    font-size: 15px;
-    line-height: 1.5;
-    padding: 0 6px;
-  }
-  .hero .big {
-    width: 125px;
-    margin-top: 18px;
-  }
-  .hero .n2 {
-    width: 68px;
-    left: 4vw;
-    top: 18vh;
-    padding: 6px;
-  }
-  .hero .n3 {
-    display: none;
-  }
-
-  .hero .line {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-  }
-  .hero .line h2 {
-    font-size: 28px;
-  }
-  .hero .side {
-    max-width: 100%;
-    gap: 14px;
-  }
-  .hero .side p {
-    font-size: 15px;
-  }
-  .deal {
-    font-size: 13px;
-  }
-  .btn {
-    width: 100%;
-    text-align: center;
-    padding: 15px 22px;
-    font-size: 14px;
-  }
-
-  /* Border Cats Scaled for Phone Edges */
-  .cat-right {
-    width: 105px;
-    right: -32px;
-    top: 42%;
-  }
-  .cat-left {
-    width: 98px;
-    left: -18px;
-    top: 56%;
-  }
-  .cat-bottom {
-    display: none;
-  }
-
-  /* Sections & Cards on Phone */
-  .clips {
-    padding: 64px 0;
-  }
-  .clips-head,
-  .timeline,
-  .prices,
-  footer {
-    padding-inline: 18px;
-  }
-  .eyebrow {
-    font-size: 12px;
-  }
-  .phase-card {
-    padding: 22px 20px;
-    border-radius: 20px;
-  }
-  .phase-card span {
-    font-size: 12px;
-  }
-  .phase-card h3 {
-    font-size: 21px;
-  }
-  .phase-card p {
-    font-size: 15px;
-  }
-
-  .prices {
-    padding-block: 64px;
-  }
-  .pgrid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .pc {
-    min-height: auto;
-    padding: 30px 22px 24px;
-  }
-  .pc h4 {
-    font-size: 22px;
-  }
-  .pc .num {
-    font-size: 44px;
-  }
-  .pc ul {
-    font-size: 15px;
-  }
-
-  footer {
-    padding-block: 44px 32px;
-  }
-  footer .row {
-    flex-direction: column;
-    gap: 12px;
-    font-size: 13px;
-  }
-  footer .row div {
-    gap: 16px;
-  }
-}
-
-/* Extra-Narrow Phones (360px - 390px) */
-@media (max-width: 390px) {
-  .brand strong {
-    font-size: 12px;
-  }
-  header nav {
-    gap: 8px;
-    font-size: 11px;
-  }
-  .display-title {
-    font-size: 42px;
-  }
-}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .moov-in,
+  .moov-reveal,
