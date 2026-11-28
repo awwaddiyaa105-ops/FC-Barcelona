@@ -610,3 +610,217 @@ header nav a:hover:after {
 }
 .pc.pop { background: var(--blue); color: #fff; }
 .pc.pop .num { color: var(--yellow); }
+.pc.pop li:before { background: var(--yellow); }
+
+/* Footer */
+footer {
+  position: relative;
+  z-index: 3;
+  background: var(--ink);
+  padding: 8vh 40px 40px;
+}
+footer .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: #9a9db0;
+  font-size: 15px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding-top: 26px;
+}
+footer .row div { display: flex; gap: 26px; flex-wrap: wrap; }
+
+/* =========================================================
+   MOBILE & PHONE RESPONSIVE LAYOUT
+   ========================================================= */
+@media (max-width: 800px) {
+  header {
+    top: calc(10px + env(safe-area-inset-top));
+    padding: 0 12px;
+  }
+  .nav-pill {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand-icon {
+    width: 30px;
+    height: 30px;
+    padding: 4px;
+  }
+  .brand strong {
+    font-size: 13px;
+    letter-spacing: 0.03em;
+  }
+  .nav-right {
+    gap: 10px;
+  }
+  header nav {
+    display: flex;
+    gap: 11px;
+    font-size: 12px;
+  }
+  .hcall {
+    display: none;
+  }
+
+  /* Pill Cats Scaled for Phone */
+  .pill-cat-mid {
+    width: 92px;
+    left: 48%;
+  }
+  .pill-cat-right {
+    width: 86px;
+    right: 14px;
+    top: calc(100% - 17px);
+    transform-origin: 50% 17px;
+  }
+
+  /* Hero Section on Phone */
+  .hero {
+    padding: 155px 18px 44px;
+    gap: 32px;
+    min-height: auto;
+  }
+  .hero-kicker {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+  }
+  .display-title {
+    font-size: clamp(44px, 12.8vw, 72px);
+  }
+  .hero-sub {
+    font-size: 15px;
+    line-height: 1.5;
+    padding: 0 6px;
+  }
+  .hero .big {
+    width: 125px;
+    margin-top: 18px;
+  }
+  .hero .n2 {
+    width: 68px;
+    left: 4vw;
+    top: 18vh;
+    padding: 6px;
+  }
+  .hero .n3 {
+    display: none;
+  }
+
+  .hero .line {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .hero .line h2 {
+    font-size: 28px;
+  }
+  .hero .side {
+    max-width: 100%;
+    gap: 14px;
+  }
+  .hero .side p {
+    font-size: 15px;
+  }
+  .deal {
+    font-size: 13px;
+  }
+  .btn {
+    width: 100%;
+    text-align: center;
+    padding: 15px 22px;
+    font-size: 14px;
+  }
+
+  /* Border Cats Scaled for Phone Edges */
+  .cat-right {
+    width: 105px;
+    right: -32px;
+    top: 42%;
+  }
+  .cat-left {
+    width: 98px;
+    left: -18px;
+    top: 56%;
+  }
+  .cat-bottom {
+    display: none;
+  }
+
+  /* Sections & Cards on Phone */
+  .clips {
+    padding: 64px 0;
+  }
+  .clips-head,
+  .timeline,
+  .prices,
+  footer {
+    padding-inline: 18px;
+  }
+  .eyebrow {
+    font-size: 12px;
+  }
+  .phase-card {
+    padding: 22px 20px;
+    border-radius: 20px;
+  }
+  .phase-card span {
+    font-size: 12px;
+  }
+  .phase-card h3 {
+    font-size: 21px;
+  }
+  .phase-card p {
+    font-size: 15px;
+  }
+
+  .prices {
+    padding-block: 64px;
+  }
+  .pgrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .pc {
+    min-height: auto;
+    padding: 30px 22px 24px;
+  }
+  .pc h4 {
+    font-size: 22px;
+  }
+  .pc .num {
+    font-size: 44px;
+  }
+  .pc ul {
+    font-size: 15px;
+  }
+
+  footer {
+    padding-block: 44px 32px;
+  }
+  footer .row {
+    flex-direction: column;
+    gap: 12px;
+    font-size: 13px;
+  }
+  footer .row div {
+    gap: 16px;
+  }
+}
+
+/* Extra-Narrow Phones (360px - 390px) */
+@media (max-width: 390px) {
+  .brand strong {
+    font-size: 12px;
+  }
+  header nav {
+    gap: 8px;
+    font-size: 11px;
+  }
+  .display-title {
+    font-size: 42px;
+  }
+}
