@@ -199,7 +199,28 @@
     </footer>
   </div>
 
-  <!-- Scroll Progress Line, Scroll Reveals, Parallax & Custom Cursor Script -->
+  <!-- Bottom-Right Blurred Anthem Player -->
+  <aside class="anthem-widget" aria-label="FC Barcelona Anthem Player">
+    <audio id="anthem-audio" src="barcelona.mp3" loop preload="auto"></audio>
+    <div class="anthem-vinyl" aria-hidden="true"></div>
+    <div class="anthem-info">
+      <span class="anthem-kicker">FC BARCELONA</span>
+      <strong class="anthem-title">Cant del Barça</strong>
+    </div>
+    <button type="button" id="anthem-toggle" class="anthem-btn" aria-label="Play or pause Barcelona anthem" aria-pressed="false">
+      <!-- Play Triangle -->
+      <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+        <polygon points="6,4 20,12 6,20"></polygon>
+      </svg>
+      <!-- Pause Bars -->
+      <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+        <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+      </svg>
+    </button>
+  </aside>
+
+  <!-- Scroll Progress Line, Scroll Reveals, Parallax, Anthem Audio & Custom Cursor Script -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const scrollLine = document.getElementById('scroll-line');
@@ -245,6 +266,57 @@
       } else {
         revealEls.forEach((el) => el.classList.add('is-visible'));
       }
+
+      // Barcelona Anthem Audio: Starts on First Screen Press + Button Toggle
+      const audio = document.getElementById('anthem-audio');
+      const widget = document.querySelector('.anthem-widget');
+      const toggleBtn = document.getElementById('anthem-toggle');
+      let userPaused = false;
+      let autoStarted = false;
+
+      const syncPlayerUI = (isPlaying) => {
+        widget.classList.toggle('is-playing', isPlaying);
+        toggleBtn.setAttribute('aria-pressed', String(isPlaying));
+      };
+
+      const playAnthem = async () => {
+        try {
+          await audio.play();
+          syncPlayerUI(true);
+        } catch (_) {
+          syncPlayerUI(false);
+        }
+      };
+
+      const pauseAnthem = () => {
+        audio.pause();
+        userPaused = true;
+        syncPlayerUI(false);
+      };
+
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (audio.paused) {
+          userPaused = false;
+          playAnthem();
+        } else {
+          pauseAnthem();
+        }
+      });
+
+      const handleFirstScreenPress = (e) => {
+        if (autoStarted || userPaused) return;
+        if (e.target.closest('#anthem-toggle')) return;
+        autoStarted = true;
+        playAnthem();
+      };
+
+      document.addEventListener('pointerdown', handleFirstScreenPress, { once: true, passive: true });
+      document.addEventListener('touchstart', handleFirstScreenPress, { once: true, passive: true });
+      document.addEventListener('click', handleFirstScreenPress, { once: true, passive: true });
+
+      audio.addEventListener('play', () => syncPlayerUI(true));
+      audio.addEventListener('pause', () => syncPlayerUI(false));
 
       // Custom Cursor Tracking Script
       const cur = document.getElementById('cur');
