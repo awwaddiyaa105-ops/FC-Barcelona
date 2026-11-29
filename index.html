@@ -201,7 +201,9 @@
 
   <!-- Bottom-Right Blurred Anthem Player -->
   <aside class="anthem-widget" aria-label="FC Barcelona Anthem Player">
-    <audio id="anthem-audio" src="barcelona.mp3" loop preload="auto"></audio>
+    <audio id="anthem-audio" loop preload="auto">
+      <source src="barcelona.mp3" type="audio/mpeg">
+    </audio>
     <div class="anthem-vinyl" aria-hidden="true"></div>
     <div class="anthem-info">
       <span class="anthem-kicker">FC BARCELONA</span>
@@ -267,12 +269,13 @@
         revealEls.forEach((el) => el.classList.add('is-visible'));
       }
 
-      // Barcelona Anthem Audio: Starts on First Screen Press + Button Toggle
+      // Barcelona Anthem Audio: Starts on First Screen Press + Clean Toggle on Button
       const audio = document.getElementById('anthem-audio');
       const widget = document.querySelector('.anthem-widget');
       const toggleBtn = document.getElementById('anthem-toggle');
       let userPaused = false;
       let autoStarted = false;
+      let lastButtonToggleAt = 0;
 
       const syncPlayerUI = (isPlaying) => {
         widget.classList.toggle('is-playing', isPlaying);
@@ -295,7 +298,10 @@
       };
 
       toggleBtn.addEventListener('click', (e) => {
+        e.preventDefault();
         e.stopPropagation();
+        lastButtonToggleAt = Date.now();
+        autoStarted = true;
         if (audio.paused) {
           userPaused = false;
           playAnthem();
@@ -306,13 +312,13 @@
 
       const handleFirstScreenPress = (e) => {
         if (autoStarted || userPaused) return;
-        if (e.target.closest('#anthem-toggle')) return;
+        if (Date.now() - lastButtonToggleAt < 400) return;
+        if (e.target.closest('.anthem-widget')) return;
         autoStarted = true;
         playAnthem();
       };
 
       document.addEventListener('pointerdown', handleFirstScreenPress, { once: true, passive: true });
-      document.addEventListener('touchstart', handleFirstScreenPress, { once: true, passive: true });
       document.addEventListener('click', handleFirstScreenPress, { once: true, passive: true });
 
       audio.addEventListener('play', () => syncPlayerUI(true));
